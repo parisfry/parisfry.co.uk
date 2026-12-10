@@ -20,7 +20,7 @@
     <nav class="site-mobile-menu-panel" aria-label="Main navigation">
       <a href="#home" aria-current="page">Home <span aria-hidden="true">↗</span></a>
       <a href="projects.html">Projects <span aria-hidden="true">↗</span></a>
-      <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+      <a href="mailto:missparisf@icloud.com">Contact <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
   <main>
@@ -29,7 +29,7 @@
         <nav class="hero-nav" aria-label="Main navigation">
           <a class="hero-home" href="#home" aria-current="page">Home <span aria-hidden="true">↗</span></a>
           <a class="hero-projects" href="projects.html">Projects <span aria-hidden="true">↗</span></a>
-          <a class="hero-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          <a class="hero-contact" href="mailto:missparisf@icloud.com">Contact <span aria-hidden="true">↗</span></a>
         </nav>
         <div class="portrait-wrap" aria-hidden="true">
           <img class="portrait" src="assets/homepageimage.png" alt="" />
@@ -54,16 +54,6 @@
 
     <section class="details" aria-label="Profile details">
       <div class="details-grid">
-        <article class="detail-group group-what">
-          <h2>What I do</h2>
-          <ul class="scroll-list">
-            <li>Print Design</li>
-            <li>Creative Coding</li>
-            <li>Graphic Design</li>
-            <li>Content Creation</li>
-            <li>Generative Design</li>
-          </ul>
-        </article>
         <article class="detail-group group-skills">
           <h2>Skills</h2>
           <ul class="scroll-list">
@@ -84,7 +74,7 @@
             <li>Time Management</li>
           </ul>
         </article>
-        <article class="detail-group group-digital">
+        <article class="detail-group group-what">
           <h2>Digital Skills</h2>
           <ul class="scroll-list">
             <li>Adobe InDesign</li>
@@ -105,6 +95,16 @@
             <li>Digital Culture</li>
           </ul>
         </article>
+        <article class="detail-group group-ai">
+          <h2>AI Tools</h2>
+          <ul class="scroll-list" aria-label="AI tools">
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Adobe Firefly</li>
+            <li>Codex</li>
+            <li>CapCut AI</li>
+          </ul>
+        </article>
         <article class="detail-group group-education">
           <h2>Education</h2>
           <ul class="scroll-list">
@@ -113,18 +113,53 @@
             <li>UAL Level 3 Foundation in Art and Design (Distinction) · Loughborough University</li>
           </ul>
         </article>
-        <article class="detail-group group-contact" id="contact">
-          <h2>Contact</h2>
-          <ul class="scroll-list">
-            <li><a href="mailto:missparisf@icloud.com">missparisf@icloud.com</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a href="mailto:missparisf@icloud.com">Send me a message</a></li>
-          </ul>
-        </article>
       </div>
-      <a class="projects-link" href="projects.html">View all projects <span aria-hidden="true">↗</span></a>
     </section>
+
+    <section class="what-i-do-heading" aria-labelledby="what-i-do-title">
+      <h2 id="what-i-do-title">What I Do</h2>
+      <ul class="what-i-do-list scroll-list" aria-label="Areas of practice">
+        <li>Social Media &amp; Short-Form Content</li>
+        <li>Visual Identity</li>
+        <li>Creative Coding &amp; Motion Design</li>
+        <li>Print Design</li>
+        <li>Material-Led Design</li>
+      </ul>
+      <div class="what-i-do-cards" aria-label="Areas of practice">
+        <figure class="what-i-do-card" role="group" aria-label="Visual Identity image sequence"
+          data-frames='["assets/What%20I%20Do/optimized/Visual%20Identity/VisualIdentitymain.webp","assets/What%20I%20Do/optimized/Visual%20Identity/VisualIdentity1.webp","assets/What%20I%20Do/optimized/Visual%20Identity/VisualIdentity2.webp","assets/What%20I%20Do/optimized/Visual%20Identity/visualidentity3.webp","assets/What%20I%20Do/optimized/Visual%20Identity/visualidentity4.webp"]'>
+          <div class="what-i-do-card-media"><img src="assets/What%20I%20Do/optimized/Visual%20Identity/VisualIdentitymain.webp" alt="" loading="lazy" /></div>
+          <figcaption>Visual Identity</figcaption>
+        </figure>
+        <figure class="what-i-do-card what-i-do-card--hover-video" tabindex="0" role="group" aria-label="Social Media and Content Creation image with video on hover">
+          <div class="what-i-do-card-media">
+            <img src="assets/What%20I%20Do/Social%20Media/SocialMediaSill.png" alt="" loading="lazy" />
+            <video src="assets/What%20I%20Do/Social%20Media/SocialMediaVideo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <figcaption>Social Media<br />&amp; Content Creation</figcaption>
+        </figure>
+        <figure class="what-i-do-card" role="group" aria-label="Print Design image sequence"
+          data-frames='["assets/What%20I%20Do/optimized/Print%20Design/printdesignmain.webp","assets/What%20I%20Do/optimized/Print%20Design/printdesign2.webp","assets/What%20I%20Do/optimized/Print%20Design/printdesign3.webp","assets/What%20I%20Do/optimized/Print%20Design/printdesign4.webp","assets/What%20I%20Do/optimized/Print%20Design/printdesign5.webp"]'>
+          <div class="what-i-do-card-media"><img src="assets/What%20I%20Do/optimized/Print%20Design/printdesignmain.webp" alt="" loading="lazy" /></div>
+          <figcaption>Print Design</figcaption>
+        </figure>
+        <figure class="what-i-do-card what-i-do-card--hover-video what-i-do-card--creative" tabindex="0" role="group" aria-label="Creative Coding and Motion Design image with video on hover">
+          <div class="what-i-do-card-media">
+            <img src="assets/What%20I%20Do/Creative%20Coding/PosterStill.jpg" alt="" loading="lazy" />
+            <video src="assets/What%20I%20Do/Creative%20Coding/poster.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <figcaption>Creative Coding &amp; Motion Design</figcaption>
+        </figure>
+        <figure class="what-i-do-card" role="group" aria-label="Material-Led Design image sequence"
+          data-frames='["assets/What%20I%20Do/optimized/Material%20Led%20Design/materialledmain.webp","assets/What%20I%20Do/optimized/Material%20Led%20Design/Materialed2.webp","assets/What%20I%20Do/optimized/Material%20Led%20Design/materialled3.webp","assets/What%20I%20Do/optimized/Material%20Led%20Design/Materialled4.webp","assets/What%20I%20Do/optimized/Material%20Led%20Design/materialled5.webp"]'>
+          <div class="what-i-do-card-media"><img src="assets/What%20I%20Do/optimized/Material%20Led%20Design/materialledmain.webp" alt="" loading="lazy" /></div>
+          <figcaption>Material-Led Design</figcaption>
+        </figure>
+      </div>
+    </section>
+    <a class="projects-link" href="projects.html">View all projects <span aria-hidden="true">→</span></a>
   </main>
+  <footer class="site-footer" aria-label="Site footer"></footer>
 </body>
 
 </html>

@@ -1,62 +1,55 @@
-const items = document.querySelectorAll('.scroll-list li');
+const listItems = [...document.querySelectorAll('.scroll-list li')];
+const aboutParagraphs = [...document.querySelectorAll('.about-copy p')];
+let items = listItems;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const desktopScrollSnap = window.matchMedia('(min-width: 1201px) and (hover: hover) and (pointer: fine)').matches;
-const about = document.querySelector('.about');
 
-let isSnappingToAbout = false;
+function splitAboutIntoLines() {
+  aboutParagraphs.forEach((paragraph) => {
+    const sourceText = paragraph.dataset.blurText || paragraph.textContent.trim().replace(/\s+/g, ' ');
+    paragraph.dataset.blurText = sourceText;
+    paragraph.textContent = sourceText;
 
-function isOnHero() {
-  return window.scrollY < about.offsetTop - 2;
-}
+    const textNode = paragraph.firstChild;
+    if (!textNode) return;
 
-function scrollToAbout() {
-  if (!isOnHero() || isSnappingToAbout) return;
+    const range = document.createRange();
+    const lineGroups = [];
+    const words = /\S+/g;
+    let match;
 
-  isSnappingToAbout = true;
-  window.scrollTo({
-    top: about.offsetTop,
-    behavior: reduceMotion ? 'auto' : 'smooth',
+    while ((match = words.exec(sourceText))) {
+      range.setStart(textNode, match.index);
+      range.setEnd(textNode, match.index + match[0].length);
+      const top = range.getBoundingClientRect().top;
+      let line = lineGroups[lineGroups.length - 1];
+
+      if (!line || Math.abs(line.top - top) > 2) {
+        line = { top, words: [] };
+        lineGroups.push(line);
+      }
+      line.words.push(match[0]);
+    }
+
+    const lineElements = lineGroups.map((line) => {
+      const span = document.createElement('span');
+      span.className = 'about-copy-line';
+      span.textContent = line.words.join(' ');
+      return span;
+    });
+    paragraph.replaceChildren(...lineElements);
   });
 
-  window.setTimeout(() => {
-    isSnappingToAbout = false;
-  }, reduceMotion ? 0 : 900);
+  items = [...listItems, ...document.querySelectorAll('.about-copy-line')];
 }
 
-if (!reduceMotion && desktopScrollSnap) {
-  window.addEventListener('wheel', (event) => {
-    if (event.deltaY > 0 && isOnHero()) {
-      event.preventDefault();
-      scrollToAbout();
-    }
-  }, { passive: false });
-
-  let touchStartY = 0;
-  window.addEventListener('touchstart', (event) => {
-    touchStartY = event.changedTouches[0].clientY;
-  }, { passive: true });
-
-  window.addEventListener('touchend', (event) => {
-    const touchEndY = event.changedTouches[0].clientY;
-    if (touchStartY - touchEndY > 40 && isOnHero()) scrollToAbout();
-  }, { passive: true });
-
-  window.addEventListener('keydown', (event) => {
-    const scrollKeys = ['ArrowDown', 'PageDown', ' '];
-    const isEditable = event.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(event.target.tagName);
-    if (scrollKeys.includes(event.key) && !isEditable && isOnHero()) {
-      event.preventDefault();
-      scrollToAbout();
-    }
-  });
-}
+splitAboutIntoLines();
 
 function updateBlur() {
   if (reduceMotion) {
     items.forEach((item) => {
       item.style.filter = 'none';
       item.style.opacity = 1;
-      item.style.color = '#f1f1f1';
+      item.style.color = item.classList.contains('about-copy-line') ? '#c8c8c8' : '#f1f1f1';
     });
     return;
   }
@@ -64,25 +57,25 @@ function updateBlur() {
   const isMobileLayout = window.matchMedia(
     '(max-width: 680px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape), (min-width: 681px) and (max-width: 1200px) and (orientation: portrait)'
   ).matches;
-  const isTabletLayout = window.matchMedia('(min-width: 681px) and (max-width: 1200px)').matches;
-  const trigger = window.innerHeight * (isMobileLayout ? 1 : 0.84);
+  const isTabletPortrait = window.matchMedia('(min-width: 681px) and (max-width: 1200px) and (orientation: portrait)').matches;
+  const listTrigger = window.innerHeight * (isTabletPortrait ? 0.8 : 0.7);
+  const aboutTrigger = window.innerHeight * 0.8;
+  const isAtPageBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
 
   items.forEach((item) => {
     const rect = item.getBoundingClientRect();
-    const isContactItem = item.closest('.group-contact');
-    const isTabletEducationItem = isTabletLayout && !isMobileLayout && item.closest('.group-education');
-    const itemTrigger = isContactItem
-      ? window.innerHeight * (isMobileLayout ? 1.1 : 0.99)
-      : isTabletEducationItem
-        ? window.innerHeight * 1.15
-        : trigger;
-    const revealDistance = isTabletEducationItem
-      ? 180
-      : isMobileLayout
-        ? (isContactItem ? 140 : 180)
-        : (isContactItem ? 160 : 240);
-    const progress = Math.max(0, Math.min(1, (itemTrigger - rect.top) / revealDistance));
-    const channel = Math.round(92 + progress * (241 - 92));
+    const isWhatIDoItem = item.closest('.what-i-do-list');
+    const itemTrigger = item.classList.contains('about-copy-line')
+      ? aboutTrigger
+      : isTabletPortrait && isWhatIDoItem
+        ? window.innerHeight * 0.9
+        : listTrigger;
+    const revealDistance = isMobileLayout ? 180 : 240;
+    const progress = isAtPageBottom
+      ? 1
+      : Math.max(0, Math.min(1, (itemTrigger - rect.top) / revealDistance));
+    const maxChannel = item.classList.contains('about-copy-line') ? 200 : 241;
+    const channel = Math.round(92 + progress * (maxChannel - 92));
 
     item.style.filter = `blur(${(1 - progress) * 7}px)`;
     item.style.opacity = 0.25 + progress * 0.75;
@@ -91,7 +84,82 @@ function updateBlur() {
 }
 
 window.addEventListener('scroll', updateBlur, { passive: true });
-window.addEventListener('resize', updateBlur);
+window.addEventListener('resize', () => {
+  splitAboutIntoLines();
+  updateBlur();
+});
 window.addEventListener('load', updateBlur);
+document.fonts?.ready.then(() => {
+  splitAboutIntoLines();
+  updateBlur();
+});
 
 updateBlur();
+
+const laptopHoverCards = window.matchMedia(
+  '(min-width: 1001px) and (hover: hover) and (pointer: fine)'
+).matches;
+
+if (laptopHoverCards) {
+  document.querySelectorAll('.what-i-do-card[data-frames]').forEach((card) => {
+    const image = card.querySelector('.what-i-do-card-media img');
+    const frames = JSON.parse(card.dataset.frames || '[]');
+    if (!image || frames.length < 2) return;
+
+    let timer = null;
+    let frameIndex = 0;
+    let preloadPromise = null;
+
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+      frameIndex = 0;
+      image.src = frames[0];
+    };
+
+    const start = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || timer) return;
+      if (!preloadPromise) {
+        preloadPromise = Promise.all(frames.map((src) => new Promise((resolve) => {
+          const preload = new Image();
+          preload.onload = resolve;
+          preload.onerror = resolve;
+          preload.src = src;
+          if (preload.complete) resolve();
+        })));
+      }
+
+      preloadPromise.then(() => {
+        if (!card.matches(':hover') || timer) return;
+        timer = window.setInterval(() => {
+          frameIndex = (frameIndex + 1) % frames.length;
+          image.src = frames[frameIndex];
+        }, 200);
+      });
+    };
+
+    card.addEventListener('pointerenter', start);
+    card.addEventListener('pointerleave', stop);
+  });
+}
+
+document.querySelectorAll('.what-i-do-card--hover-video').forEach((card) => {
+  const video = card.querySelector('video');
+  if (!video) return;
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const startVideo = () => {
+    if (!canHover && document.activeElement !== card) return;
+    video.play().then(() => card.classList.add('is-playing')).catch(() => {});
+  };
+  const stopVideo = () => {
+    video.pause();
+    video.currentTime = 0;
+    card.classList.remove('is-playing');
+  };
+
+  card.addEventListener('pointerenter', startVideo);
+  card.addEventListener('pointerleave', stopVideo);
+  card.addEventListener('focusin', startVideo);
+  card.addEventListener('focusout', stopVideo);
+});
